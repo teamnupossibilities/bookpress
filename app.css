@@ -1,0 +1,107 @@
+/* Bookpress — print-workshop aesthetic.
+   Paper #FBFBF8 · Ink #191B1D · Stamp blue #24459C (library date-stamp)
+   Proof red #C03A2B (errors) · Amber #96690A (low confidence) · Leaf #1F6E43 (confirmed) */
+:root{
+  --paper:#FBFBF8; --ink:#191B1D; --stamp:#24459C; --proof:#C03A2B;
+  --amber:#96690A; --leaf:#1F6E43; --rule:#E3E1DB; --dim:#6B6E72;
+  --display:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;
+  padding-top:env(safe-area-inset-top)}
+#topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;
+  padding:10px 14px;background:var(--paper);border-bottom:1px solid var(--rule)}
+#topTitle{font:600 19px/1 var(--display);margin:0;flex:1;letter-spacing:.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stamp{font:11px/1 var(--mono);color:var(--stamp);border:1.5px dashed var(--stamp);
+  border-radius:999px;padding:6px 10px;transform:rotate(-3deg)}
+main{padding:14px 14px calc(80px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+button{font:inherit;border:1px solid var(--ink);background:var(--paper);color:var(--ink);
+  border-radius:8px;padding:10px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.primary{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.ghost{border-color:var(--rule);color:var(--ink)}
+.danger{color:var(--proof);border-color:var(--proof)}
+.iconbtn{border:none;background:none;font-size:20px;padding:6px 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.mono{font-family:var(--mono);font-size:12px;color:var(--dim)}
+h2{font:600 17px var(--display);margin:20px 0 8px}
+.hint{font-size:13px;color:var(--dim);margin:6px 0}
+.honest{border-left:3px solid var(--amber);padding:8px 10px;background:#F6F1E4;
+  font-size:13px;border-radius:0 8px 8px 0;margin:10px 0}
+
+/* library */
+.bookcard{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--rule);
+  border-radius:12px;margin:10px 0;background:#fff}
+.bookcard .spine{width:10px;align-self:stretch;border-radius:4px;background:var(--stamp)}
+.bookcard h3{font:600 17px var(--display);margin:0 0 3px}
+.bookcard .meta{font:11px var(--mono);color:var(--dim)}
+.bookcard button{margin-left:auto}
+
+/* page grid */
+.pagegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.pagethumb{position:relative;border:1px solid var(--rule);border-radius:8px;overflow:hidden;
+  aspect-ratio:3/4;background:#fff;padding:0}
+.pagethumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pagethumb .st{position:absolute;left:0;right:0;bottom:0;font:10px/1.6 var(--mono);
+  text-align:center;color:#fff}
+.st.processing{background:var(--dim)} .st.review{background:var(--amber)}
+.st.confirmed{background:var(--leaf)} .st.error{background:var(--proof)}
+
+/* capture */
+#captureLayer{position:fixed;inset:0;background:#000;z-index:40}
+#camVideo{width:100%;height:100%;object-fit:contain}
+#camOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#capBar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;
+  justify-content:space-around;padding:14px 10px calc(14px + env(safe-area-inset-bottom));
+  background:rgba(0,0,0,.55)}
+#capBar .ghost{color:#fff;border-color:#888;background:transparent}
+#capShoot{width:68px;height:68px;border-radius:50%;font-size:30px;background:#fff;border:5px solid var(--stamp)}
+#capStatus{position:absolute;top:12px;left:0;right:0;text-align:center;color:#fff}
+#capClose{position:absolute;top:8px;right:8px;color:#fff;z-index:41}
+
+/* corner editor */
+#cornerLayer{position:fixed;inset:0;background:#111;z-index:50;display:flex;flex-direction:column}
+#cornerCanvas{flex:1;width:100%;touch-action:none;object-fit:contain}
+.sheet{background:var(--paper);padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+  border-radius:16px 16px 0 0}
+.sheet p{margin:0 0 10px;font-size:14px}
+
+/* review — the proof margin is the signature: red ticks in a left gutter */
+.review-img{position:sticky;top:52px;z-index:5;background:#222;border-radius:10px;
+  overflow:auto;max-height:38vh;border:1px solid var(--rule)}
+.review-img img{display:block;width:100%}
+.prooftext{display:flex;margin-top:12px}
+.gutter{flex:0 0 14px;border-right:1px solid var(--rule);position:relative}
+.gutter i{position:absolute;left:2px;width:9px;height:2.5px;background:var(--proof);border-radius:2px}
+.ptext{flex:1;padding-left:12px;font-family:var(--display);font-size:17px;line-height:1.62}
+.ptext.sans{font-family:'Helvetica Neue',Arial,sans-serif}
+.ptext h3{font-size:1.25em;margin:.8em 0 .4em}
+.ptext p{margin:0 0 .55em}
+mark{background:none;border-bottom:2.5px solid;padding:0 1px;border-radius:2px;cursor:pointer}
+mark.lowconf,mark.neighbor{border-color:var(--amber);background:#F9EFD9}
+mark.nodict,mark.fragment{border-color:var(--proof);background:#F7E2DE}
+mark.edited{border-color:var(--leaf);background:#E2EFE7}
+.actionbar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px
+  calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--rule);z-index:20}
+.actionbar button{flex:1}
+
+/* word editor */
+.sheet-modal{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--paper);
+  border-top:2px solid var(--ink);border-radius:16px 16px 0 0;padding:14px 16px
+  calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+#editCrop{width:100%;max-height:90px;object-fit:contain;background:#fff;
+  border:1px solid var(--rule);border-radius:8px;image-rendering:crisp-edges}
+#editInput{width:100%;font:18px var(--display);padding:10px;margin:10px 0;
+  border:1.5px solid var(--stamp);border-radius:8px;background:#fff}
+
+label.opt{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
+label.opt input{width:18px;height:18px;accent-color:var(--stamp)}
+select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--rule);background:#fff}
+.progressline{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin:8px 0}
+.progressline i{display:block;height:100%;background:var(--leaf)}
+@media (prefers-reduced-motion:no-preference){
+  .bookcard{transition:transform .12s} .bookcard:active{transform:scale(.985)}
+}

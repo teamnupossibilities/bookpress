@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24459C">
+<title>Bookpress — digitize your books</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="topbar">
+  <button id="backBtn" class="iconbtn" hidden aria-label="Back">←</button>
+  <h1 id="topTitle">Bookpress</h1>
+  <span id="topStamp" class="stamp" hidden></span>
+</header>
+
+<main id="view"></main>
+
+<!-- capture layer -->
+<div id="captureLayer" hidden>
+  <video id="camVideo" autoplay playsinline muted></video>
+  <canvas id="camOverlay"></canvas>
+  <div id="capBar">
+    <button id="capImport" class="ghost">Import photos</button>
+    <button id="capShoot" aria-label="Capture page">●</button>
+    <button id="capCorners" class="ghost">Corners</button>
+  </div>
+  <div id="capStatus" class="mono"></div>
+  <button id="capClose" class="iconbtn" aria-label="Close camera">✕</button>
+</div>
+
+<!-- corner editor -->
+<div id="cornerLayer" hidden>
+  <canvas id="cornerCanvas"></canvas>
+  <div class="sheet">
+    <p>Drag the four corners to the page edges. This crop is saved and reused for every page of this book (tripod workflow).</p>
+    <div class="row">
+      <button id="cornerSkip" class="ghost">No crop (photo is already flat)</button>
+      <button id="cornerLock" class="primary">Lock corners for this book</button>
+    </div>
+  </div>
+</div>
+
+<!-- word editor sheet -->
+<div id="editSheet" class="sheet-modal" hidden>
+  <canvas id="editCrop"></canvas>
+  <div class="mono" id="editMeta"></div>
+  <input id="editInput" autocomplete="off" autocapitalize="off" spellcheck="true">
+  <div class="row">
+    <button id="editDelete" class="ghost danger">Delete word</button>
+    <button id="editSave" class="primary">Save</button>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept="image/*" multiple hidden>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js"></script>
+<script src="pipeline.js"></script>
+<script src="exports.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
